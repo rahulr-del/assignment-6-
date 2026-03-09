@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website with Theme Toggle</title>
+
+<style>
+
+:root{
+--bg:#ffffff;
+--text:#222;
+--card:#f4f4f4;
+--accent:#6c5ce7;
+}
+
+.dark{
+--bg:#121212;
+--text:#f1f1f1;
+--card:#1e1e1e;
+--accent:#8c7dff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:0.3s;
+}
+
+section{
+padding:80px 10%;
+text-align:center;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+background:var(--card);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--text);
+}
+
+.toggle-btn{
+padding:8px 14px;
+border:none;
+background:var(--accent);
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+}
+
+.why-container,
+.testimonial-container{
+display:flex;
+gap:30px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.box{
+background:var(--card);
+padding:25px;
+border-radius:10px;
+width:260px;
+}
+
+footer{
+background:var(--card);
+padding:30px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>MySite</h2>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#why">Why</a></li>
+<li><a href="#testimonial">Testimonials</a></li>
+</ul>
+
+<button class="toggle-btn" id="themeToggle">Toggle Theme</button>
+</nav>
+
+
+<section class="hero">
+<h1>Welcome to My Website</h1>
+<p>A modern website with a theme toggle.</p>
+</section>
+
+
+<section id="about">
+<h2>About Us</h2>
+<p>We build modern web experiences with clean design and great performance.</p>
+</section>
+
+
+<section id="why">
+<h2>Why Choose Us</h2>
+
+<div class="why-container">
+
+<div class="box">
+<h3>Modern Design</h3>
+<p>Clean UI that looks beautiful everywhere.</p>
+</div>
+
+<div class="box">
+<h3>Fast</h3>
+<p>Optimized performance for smooth experiences.</p>
+</div>
+
+<div class="box">
+<h3>Reliable</h3>
+<p>Built with solid development practices.</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="testimonial">
+<h2>Testimonials</h2>
+
+<div class="testimonial-container">
+
+<div class="box">
+<p>"Amazing work!"</p>
+<h4>- Alex</h4>
+</div>
+
+<div class="box">
+<p>"Great experience!"</p>
+<h4>- Sarah</h4>
+</div>
+
+<div class="box">
+<p>"Highly recommended."</p>
+<h4>- Daniel</h4>
+</div>
+
+</div>
+</section>
+
+
+<footer>
+<p>© 2026 MySite. All rights reserved.</p>
+</footer>
+
+
+<script>
+
+const toggleBtn = document.getElementById("themeToggle")
+
+function setTheme(theme){
+document.body.className = theme
+localStorage.setItem("theme", theme)
+}
+
+toggleBtn.addEventListener("click", () => {
+
+if(document.body.classList.contains("dark")){
+setTheme("")
+}else{
+setTheme("dark")
+}
+
+})
+
+window.addEventListener("DOMContentLoaded", () => {
+
+const savedTheme = localStorage.getItem("theme")
+
+if(savedTheme){
+document.body.className = savedTheme
+}
+
+})
+
+</script>
+
+</body>
+</html>
